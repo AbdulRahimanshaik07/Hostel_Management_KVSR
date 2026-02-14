@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Raise Complaint - HostelKV{% endblock %}
+{% block content %}
+<div class="max-w-xl mx-auto">
+  <div class="animate-fade-in mb-8">
+    <h1 class="text-2xl font-bold text-slate-800">Raise Complaint</h1>
+    <p class="text-slate-600 mt-1">Submit a complaint ticket for hostel issues</p>
+  </div>
+
+  <div class="rounded-2xl bg-white/80 backdrop-blur border border-slate-200/80 shadow-lg p-8 card-hover animate-fade-in">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="h-12 w-12 rounded-xl bg-amber-100 flex items-center justify-center">
+        <i class="ti ti-message-report text-amber-600 text-2xl"></i>
+      </div>
+      <div>
+        <h2 class="text-lg font-bold text-slate-800">New Complaint Ticket</h2>
+        <p class="text-sm text-slate-500">Describe the issue in detail</p>
+      </div>
+    </div>
+
+    <form method="post" action="{{ url_for('student.complaint_create') }}" class="space-y-5">
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-2">Title</label>
+        <div class="relative">
+          <i class="ti ti-forms absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input name="title" placeholder="Brief title for your complaint" required
+            class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all duration-200 outline-none">
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-2">Description</label>
+        <div class="relative">
+          <i class="ti ti-message absolute left-3 top-4 text-slate-400"></i>
+          <textarea name="description" rows="5" placeholder="Provide detailed description of the issue..." required
+            class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all duration-200 outline-none resize-none"></textarea>
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <button type="submit" class="flex-1 py-3 px-4 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-xl flex items-center justify-center gap-2 btn-primary transition-colors">
+          <i class="ti ti-send"></i> Submit Complaint
+        </button>
+        <a href="{{ url_for('student.dashboard') }}" class="px-4 py-3 border border-slate-200 rounded-xl text-slate-600 hover:bg-slate-50 font-medium transition-colors">
+          Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

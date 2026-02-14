@@ -121,3 +121,4 @@ Add the same environment variables when prompted or in the Vercel dashboard.
 MIT
 # Hostel-Management-System
 # Hostel_Management_KVSR
+# Hostel_Management_KVSR

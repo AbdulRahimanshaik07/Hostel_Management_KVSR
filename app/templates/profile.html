@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block title %}Profile - Hostel Management KVSR{% endblock %}
+{% block content %}
+<div class="max-w-2xl mx-auto space-y-6">
+  <div class="animate-fade-in">
+    <h1 class="text-2xl font-bold text-slate-800">My Profile</h1>
+    <p class="text-slate-600 mt-1">View your hostel information</p>
+  </div>
+
+  <div class="rounded-2xl bg-white/80 backdrop-blur border border-slate-200/80 shadow-lg overflow-hidden card-hover animate-fade-in animate-delay-1">
+    <div class="bg-gradient-to-r from-primary-500 to-primary-700 px-8 py-6">
+      <div class="flex items-center gap-4">
+        <div class="h-16 w-16 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center text-white text-2xl font-bold">
+          {{ user.full_name[:1]|upper }}
+        </div>
+        <div>
+          <h2 class="text-xl font-bold text-white">{{ user.full_name }}</h2>
+          <p class="text-primary-100">Roll Number: {{ user.roll_number }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="p-8 space-y-6">
+      <div class="grid sm:grid-cols-2 gap-6">
+        <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-50">
+          <div class="h-10 w-10 rounded-lg bg-primary-100 flex items-center justify-center">
+            <i class="ti ti-user text-primary-600"></i>
+          </div>
+          <div>
+            <p class="text-sm text-slate-500">Full Name</p>
+            <p class="font-semibold text-slate-800">{{ user.full_name }}</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-50">
+          <div class="h-10 w-10 rounded-lg bg-primary-100 flex items-center justify-center">
+            <i class="ti ti-id text-primary-600"></i>
+          </div>
+          <div>
+            <p class="text-sm text-slate-500">Roll Number</p>
+            <p class="font-semibold text-slate-800">{{ user.roll_number }}</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-50 sm:col-span-2">
+          <div class="h-10 w-10 rounded-lg {% if user.room_number %}bg-emerald-100{% else %}bg-amber-100{% endif %} flex items-center justify-center">
+            <i class="ti ti-door {% if user.room_number %}text-emerald-600{% else %}text-amber-600{% endif %}"></i>
+          </div>
+          <div>
+            <p class="text-sm text-slate-500">Room Number</p>
+            <p class="font-semibold {% if user.room_number %}text-emerald-600{% else %}text-amber-600{% endif %}">
+              {{ user.room_number or 'Not allocated' }}
+            </p>
+          </div>
+        </div>
+        {% if user.branch %}
+        <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-50">
+          <div class="h-10 w-10 rounded-lg bg-primary-100 flex items-center justify-center">
+            <i class="ti ti-school text-primary-600"></i>
+          </div>
+          <div>
+            <p class="text-sm text-slate-500">Branch</p>
+            <p class="font-semibold text-slate-800">{{ user.branch }}</p>
+          </div>
+        </div>
+        {% endif %}
+        {% if user.mobile_no %}
+        <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-50">
+          <div class="h-10 w-10 rounded-lg bg-primary-100 flex items-center justify-center">
+            <i class="ti ti-phone text-primary-600"></i>
+          </div>
+          <div>
+            <p class="text-sm text-slate-500">Mobile No</p>
+            <p class="font-semibold text-slate-800"><a href="tel:{{ user.mobile_no }}" class="text-primary-600 hover:text-primary-700">{{ user.mobile_no }}</a></p>
+          </div>
+        </div>
+        {% endif %}
+        {% if user.address %}
+        <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-50 sm:col-span-2">
+          <div class="h-10 w-10 rounded-lg bg-primary-100 flex items-center justify-center shrink-0">
+            <i class="ti ti-map-pin text-primary-600"></i>
+          </div>
+          <div>
+            <p class="text-sm text-slate-500">Address</p>
+            <p class="font-semibold text-slate-800">{{ user.address }}</p>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+
+      {% if room %}
+      <div class="rounded-xl border border-slate-200 p-6">
+        <h3 class="text-lg font-semibold text-slate-800 mb-4 flex items-center gap-2">
+          <i class="ti ti-info-circle text-primary-600"></i> Room Details
+        </h3>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="flex justify-between py-2 border-b border-slate-100">
+            <span class="text-slate-500">Room</span>
+            <span class="font-medium">{{ room.room_number }}</span>
+          </div>
+          <div class="flex justify-between py-2 border-b border-slate-100">
+            <span class="text-slate-500">Status</span>
+            <span class="font-medium {% if room.occupied_by %}text-emerald-600{% else %}text-slate-600{% endif %}">
+              {% if room.occupied_by %}Occupied{% else %}Vacant{% endif %}
+            </span>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

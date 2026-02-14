@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block title %}Students - HostelKV Admin{% endblock %}
+{% block content %}
+<div class="space-y-6">
+  <div class="animate-fade-in flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-800">Registered Students</h1>
+      <p class="text-slate-600 mt-1">View all students and their room allocations</p>
+    </div>
+    <form method="get" action="{{ url_for('admin.students_list') }}" class="flex items-center gap-2">
+      <div class="relative">
+        <i class="ti ti-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+        <input type="text" name="roll_no" value="{{ roll_search or '' }}" placeholder="Search by roll number"
+          class="pl-10 pr-4 py-2 rounded-lg border border-slate-200 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 outline-none text-sm w-48 sm:w-56">
+      </div>
+      <button type="submit" class="px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-lg text-sm font-medium transition-colors flex items-center gap-2">
+        <i class="ti ti-search"></i> Search
+      </button>
+    </form>
+  </div>
+
+  <div class="rounded-2xl bg-white/80 backdrop-blur border border-slate-200/80 shadow-lg overflow-hidden card-hover animate-fade-in">
+    <div class="overflow-x-auto">
+      <table class="min-w-full">
+        <thead>
+          <tr class="bg-slate-50 border-b border-slate-200">
+            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-600">Name</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-600">Roll Number</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-600">Gender</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-600">Room</th>
+            <th class="px-6 py-4 text-left text-sm font-semibold text-slate-600">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for s in students %}
+          <tr class="hover:bg-slate-50/50 transition-colors">
+            <td class="px-6 py-4">
+              <div class="flex items-center gap-3">
+                <div class="h-9 w-9 rounded-lg bg-primary-100 flex items-center justify-center text-primary-600 font-semibold">
+                  {{ s.full_name[:1]|upper }}
+                </div>
+                <span class="font-medium text-slate-800">{{ s.full_name }}</span>
+              </div>
+            </td>
+            <td class="px-6 py-4">
+              <a href="{{ url_for('admin.student_detail', roll_number=s.roll_number) }}" class="text-primary-600 hover:text-primary-700 hover:underline font-medium" title="View details">{{ s.roll_number }}</a>
+            </td>
+            <td class="px-6 py-4">
+              {% if s.gender %}
+              {{ s.gender }}
+              {% else %}
+              <form method="post" action="{{ url_for('admin.set_student_gender') }}" class="inline-flex items-center gap-2">
+                <input type="hidden" name="roll_number" value="{{ s.roll_number }}">
+                <select name="gender" class="text-sm rounded border border-slate-200 px-2 py-1">
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                </select>
+                <button type="submit" class="text-xs text-primary-600 hover:text-primary-700 font-medium">Set</button>
+              </form>
+              {% endif %}
+            </td>
+            <td class="px-6 py-4">
+              {% if s.room_number %}
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-sm font-medium">
+                <i class="ti ti-door text-sm"></i> {{ s.room_number }}
+              </span>
+              {% else %}
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-sm font-medium">
+                <i class="ti ti-minus text-sm"></i> Not allocated
+              </span>
+              {% endif %}
+            </td>
+            <td class="px-6 py-4">
+              <form method="post" action="{{ url_for('admin.delete_student') }}" class="inline" onsubmit="return confirm('Are you sure you want to delete this student? This cannot be undone.');">
+                <input type="hidden" name="roll_number" value="{{ s.roll_number }}">
+                <button type="submit" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm text-red-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors" title="Delete student">
+                  <i class="ti ti-trash"></i> Delete
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="5" class="px-6 py-12 text-center text-slate-500">
+              <i class="ti ti-school-off text-4xl mb-3 opacity-50 block"></i>
+              {% if roll_search %}No students found for "{{ roll_search }}"{% else %}No students registered yet{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
